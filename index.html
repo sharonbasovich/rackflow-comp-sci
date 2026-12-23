@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16362e">
+  <meta name="description" content="Compare hypothetical campus bike-rack capacity in a finite stochastic model.">
+  <title>RackFlow | Campus bike rack capacity</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to the model</a>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">RackFlow <span>01 / Synthetic capacity lab</span></p>
+      <h1>Campus bike rack capacity<span>.</span></h1>
+      <p class="lede">What changes if a rack has three or six more spaces? Compare the same hypothetical demand across three capacity plans.</p>
+      <p class="notice"><strong>Illustrative model, not campus data.</strong> No observed arrivals, stays or rack measurements are used. This tool is not a siting recommendation.</p>
+    </header>
+    <section class="panel" id="planner" tabindex="-1" aria-labelledby="model-title">
+      <div class="section-head"><div><p class="eyebrow dark">02 / Assumptions</p><h2 id="model-title">Set the scenario</h2></div><p class="aside">Whole numbers only</p></div>
+      <form id="model-form" novalidate>
+        <div class="controls">
+          <label for="arrival">Arrivals per hour <span>1–40</span><input id="arrival" name="arrival" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="input-error" disabled></label>
+          <label for="stay">Mean stay, minutes <span>15–180</span><input id="stay" name="stay" type="number" inputmode="numeric" min="15" max="180" step="1" value="72" required aria-describedby="input-error" disabled></label>
+          <label for="capacity">Baseline spaces <span>1–60</span><input id="capacity" name="capacity" type="number" inputmode="numeric" min="1" max="60" step="1" value="12" required aria-describedby="input-error" disabled></label>
+        </div>
+        <div class="actions"><button id="run" type="submit" disabled>Run comparison</button><button id="reset" type="button" class="secondary" disabled>Reset sample</button></div>
+        <p id="input-error" class="error" hidden></p>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Model has not loaded. If this persists, open it from the provided local web server.</p>
+      <noscript><p>JavaScript is required for this browser-local model.</p></noscript>
+    </section>
+    <section class="panel results" aria-labelledby="results-title" id="results" hidden>
+      <div class="section-head"><div><p class="eyebrow dark">03 / Comparison</p><h2 id="results-title">How often is the rack full?</h2></div></div>
+      <p id="scenario-summary" class="scenario-summary"></p>
+      <p>Blocked means a simulated arriving bike finds every space occupied and leaves; it does not mean a person could not find parking elsewhere.</p>
+      <div class="legend" aria-hidden="true"><span><i class="swatch theory"></i>Model theory</span><span><i class="swatch sim"></i>Simulation</span></div>
+      <div class="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div id="chart" class="chart" aria-hidden="true"></div>
+      <p class="chart-note">Bars use a common 0–100% scale. Rounded values and approximate uncertainty are below.</p>
+      <table id="results-table">
+        <caption>Results by capacity plan</caption>
+        <thead><tr id="table-head"><th scope="col">Measure</th></tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <p class="chart-note" id="sample-note"></p>
+    </section>
+    <section class="panel method" aria-labelledby="method-title">
+      <p class="eyebrow dark">04 / Interpretation</p><h2 id="method-title">A finite loss model</h2>
+      <p>The model assumes independent arrivals at a constant average rate and exponentially distributed parking stays. Space is finite, each bike uses one space, and there is no waiting list. Theoretical figures use the steady-state finite-capacity loss model; simulation estimates compare repeated hypothetical runs.</p>
+      <p>Each plan uses 16 seeded replications, a 24-hour warm-up, and 120 sampled hours per replication. The approximate 95% interval describes uncertainty across simulated blocking estimates, not uncertainty about real campus behavior. Theoretical results are deterministic under these assumptions.</p>
+      <p>Use the comparison to explore how traffic and stay length interact with capacity. Real planning would need measured arrival patterns, stay distributions, space constraints, and validation against observations.</p>
+    </section>
+    <footer>RackFlow · Synthetic educational model · Runs locally in this browser. No personal data or external services.</footer>
+  </main>
+</body>
+</html>
