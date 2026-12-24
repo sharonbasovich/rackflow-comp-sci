@@ -41,6 +41,12 @@ The discrete-event model starts empty, samples interarrival and dwell times from
 
 The values were independently cross-checked with normalized truncated-Poisson weights `a^n/n!` for `n=0…c`; changing capacity or dwell changes the model’s predictions, not observed demand. Even offered load equal to capacity does not imply every rack is occupied all the time. Real campus arrivals may surge after classes, dwell may depend on time of day, and racks vary by location, availability and rider preferences. No empirical calibration, field validation, real-world prediction or policy recommendation is made.
 
+## Proposed campus validation (not performed)
+
+With appropriate campus permission, observe a known rack on multiple class days. Count all classifiable attempted arrivals, including riders who find every usable space occupied and leave; report ambiguous attempts separately. Record only anonymous aggregate occupancy and parking durations, with durations crossing the observation window treated as censored. Do not collect identifying information.
+
+Predefine observation windows, performance tolerances and any illustrative blocking target before examining results. Estimate arrival rates and dwell distributions on calibration days, then freeze the model and evaluate it on separate holdout days. Report absolute errors for blocking fraction and mean occupancy, with uncertainty that accounts for clustering by observation day. Persistent disagreement, insufficient observations or failure of the arrival/dwell assumptions means the model must be revised, rejected or deemed inconclusive, not declared validated. No campus observations have been collected and no real-world capacity recommendation is made.
+
 ## Authorship and reproducibility
 
 AI assistance was used to develop the software and draft the explanatory material. The model, assumptions, seed and analytic comparison are presented explicitly so results can be independently checked. No external assets, datasets, tracking, network-dependent services or fabricated campus observations are used.
